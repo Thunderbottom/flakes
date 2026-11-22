@@ -65,7 +65,7 @@
     srvos.url = "github:nix-community/srvos";
     srvos.inputs.nixpkgs.follows = "nixpkgs";
 
-    ssh2rce.url = "https://git.deku.moe/thunderbottom/ssh2rce/archive/main.tar.gz";
+    ssh2rce.url = "git+ssh://git@git-ssh.deku.moe:22022/thunderbottom/ssh2rce";
     ssh2rce.inputs.nixpkgs.follows = "nixpkgs";
 
     treefmt-nix.url = "github:numtide/treefmt-nix";
