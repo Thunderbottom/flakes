@@ -6,11 +6,11 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "nordwand-mono";
-  version = "1.3.4";
+  version = "1.6.0";
 
   src = fetchurl {
     url = "https://github.com/tywr/Nordwand-Mono/releases/download/${finalAttrs.version}/NordwandMono-TTF.zip";
-    hash = "sha256-If60DYDSQcjaTZnGHO9k++6svFlT9/LMon/xvZzVLAE=";
+    hash = "sha256-D/vuVSCsQ2y6fNeXHD0tg6tvUvPWGuDaH8ApPFQoris=";
   };
 
   # The release archive contains only fonts; include the upstream font license.
