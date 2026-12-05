@@ -13,6 +13,7 @@
         programs.autofirma = {
           enable = true;
           firefoxIntegration.enable = true;
+          package = pkgs.autofirma;
         };
         programs.configuradorfnmt = {
           enable = true;
