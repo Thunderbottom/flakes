@@ -2,7 +2,7 @@
 {
   flake.overlays.autofirma = final: _: {
     # Use our package set. Override Maven hashes here only if the upstream lock stops matching.
-    autofirma = (inputs.autofirma-nix.lib.mkAutofirma final { }).autofirma;
+    inherit ((inputs.autofirma-nix.lib.mkAutofirma final { })) autofirma;
   };
 
   perSystem =
