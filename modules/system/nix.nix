@@ -22,11 +22,12 @@
 
           package = pkgs.nixVersions.latest;
 
+          # Deduplicate the store on a timer instead of on every build/substitution.
+          optimise.automatic = true;
+
           settings = {
             # Accept flake configuration without prompting.
             accept-flake-config = true;
-            # Replace identical nix store files with hard links.
-            auto-optimise-store = true;
             # Use cache from remote build machines if available.
             builders-use-substitutes = true;
             # Set git commit message for --commit-lock-file.

@@ -9,7 +9,9 @@
       config = {
         boot = lib.mkMerge [
           {
-            consoleLogLevel = 0;
+            # Only emergency/alert/critical messages reach the console: quiet
+            # enough for a splash screen, but panics stay visible.
+            consoleLogLevel = 3;
 
             # Use tmpfs for /tmp, and clean only when not using tmpfs.
             tmp.useTmpfs = lib.mkDefault true;
@@ -53,9 +55,9 @@
               # Proven performance optimizations
               # Enable TCP Fast Open for incoming and outgoing connections.
               "net.ipv4.tcp_fastopen" = 3;
-              # Bufferbloat mitigations + slight improvement in throughput & latency.
+              # BBR with fq, which provides the pacing BBR is designed around.
               "net.ipv4.tcp_congestion_control" = "bbr";
-              "net.core.default_qdisc" = "cake";
+              "net.core.default_qdisc" = "fq";
             };
           }
         ];

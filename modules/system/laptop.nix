@@ -1,7 +1,7 @@
 { homeManager, nixos, ... }:
 {
   flake.modules.nixos.laptop =
-    { config, ... }:
+    { config, lib, ... }:
     {
       imports = [ nixos.base ];
 
@@ -9,11 +9,19 @@
         enable = true;
         wifi.powersave = false;
       };
+      # NetworkManager runs its own DHCP client. nixos-facter marks the Wi-Fi
+      # interface useDHCP, which would otherwise start dhcpcd and add a second
+      # lease and default route.
+      networking.dhcpcd.enable = false;
       systemd.services.NetworkManager-wait-online.enable = false;
       services.resolved.enable = true;
       users.users.${config.profile.username}.extraGroups = [ "networkmanager" ];
 
-      powerManagement.powertop.enable = true;
+      powerManagement.powertop.enable = lib.mkDefault true;
+
+      # Keep the desktop responsive while the daemon builds in the background.
+      nix.daemonCPUSchedPolicy = "idle";
+      nix.daemonIOSchedClass = "idle";
 
       services.btrfs.autoScrub = {
         enable = true;

@@ -120,7 +120,8 @@
 
         services.dbus.implementation = "broker";
 
-        services.fstrim.enable = true;
+        # Filesystems mounted with discard=async can turn this off.
+        services.fstrim.enable = lib.mkDefault true;
 
         services.smartd = {
           enable = true;
@@ -153,6 +154,19 @@
           enable = true;
           algorithm = "zstd";
           memoryPercent = 50;
+        };
+
+        boot.kernel.sysctl = {
+          # zram swap is far cheaper than dropping page cache, so prefer it, and
+          # don't read ahead swap pages (that only helps rotating disks).
+          "vm.swappiness" = lib.mkDefault 180;
+          "vm.page-cluster" = 0;
+          "vm.watermark_boost_factor" = 0;
+          "vm.watermark_scale_factor" = 125;
+          # Bound dirty page cache in bytes rather than as a share of RAM, so large
+          # writes are flushed steadily instead of stalling on a huge sync.
+          "vm.dirty_bytes" = 1073741824;
+          "vm.dirty_background_bytes" = 268435456;
         };
       };
     };
