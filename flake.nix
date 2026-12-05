@@ -25,10 +25,8 @@
     agenix.url = "github:ryantm/agenix";
     agenix.inputs.nixpkgs.follows = "nixpkgs";
 
-    autofirma-nix.url = "github:nix-community/autofirma-nix/develop";
-    # TODO: Keep AutoFirma on the previously working nixpkgs revision while the
-    # current nixpkgs update is being validated.
-    autofirma-nix.inputs.nixpkgs.url = "github:NixOS/nixpkgs/7d5589bbf421c7b6f4185371abe3c465b1b557e9";
+    autofirma-nix.url = "github:nix-community/autofirma-nix";
+    autofirma-nix.inputs.nixpkgs.follows = "nixpkgs";
 
     deploy-rs.url = "github:serokell/deploy-rs";
     deploy-rs.inputs.nixpkgs.follows = "nixpkgs";
