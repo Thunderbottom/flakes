@@ -58,7 +58,7 @@
         Value = 1;
         Status = "locked";
       };
-      # Fonts - make web pages follow system font
+      # Fonts - 1 lets pages use their own fonts (0 forces the system fonts)
       "browser.display.use_document_fonts" = {
         Value = 1;
         Status = "locked";

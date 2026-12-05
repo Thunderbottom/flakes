@@ -13,6 +13,12 @@
       config = {
         programs.gamemode.enable = true;
 
+        # Wine/Proton use /dev/ntsync for NT synchronisation primitives when present.
+        boot.kernelModules = [ "ntsync" ];
+        services.udev.extraRules = ''
+          KERNEL=="ntsync", MODE="0666"
+        '';
+
         environment.systemPackages = with pkgs; [
           bottles
           heroic

@@ -32,7 +32,6 @@
         services.xserver.desktopManager.xterm.enable = false;
 
         xdg.portal.enable = true;
-        xdg.portal.wlr.enable = true;
         xdg.portal.xdgOpenUsePortal = true;
 
         environment.systemPackages = [
@@ -42,14 +41,8 @@
         environment.variables = {
           # Make Electron applications run in wayland.
           NIXOS_OZONE_WL = "1";
-          GDK_BACKEND = "wayland";
           DIRENV_LOG_FORMAT = "";
-          QT_AUTO_SCREEN_SCALE_FACTOR = "1";
           QT_QPA_PLATFORM = "wayland;xcb";
-          XDG_SESSION_TYPE = "wayland";
-          SDL_VIDEODRIVER = "wayland";
-          CLUTTER_BACKEND = "wayland";
-          FREETYPE_PROPERTIES = "truetype:interpreter-version=40";
 
           GST_PLUGIN_SYSTEM_PATH_1_0 = lib.makeSearchPathOutput "lib" "lib/gstreamer-1.0" (
             with pkgs.gst_all_1;

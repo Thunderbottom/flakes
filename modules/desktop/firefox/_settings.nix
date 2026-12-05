@@ -33,62 +33,36 @@
   "privacy.globalprivacycontrol.was_ever_enabled" = true;
   "dom.security.https_only_mode" = true;
   "browser.tabs.loadInBackground" = true;
-  "gfx.webrender.enabled" = true;
   "media.eme.enabled" = true;
-  "media.hardware-video-decoding.enabled" = true;
 
-  "browser.cache.disk.enable" = true;
-  "browser.cache.memory.enable" = true;
-  "browser.sessionstore.restore_on_demand" = true;
-  "browser.sessionstore.restore_tabs_lazily" = true;
   "nglayout.initialpaint.delay" = 0;
   "nglayout.initialpaint.delay_in_oopif" = 0;
 
   # Disable AI
   "browser.ml.enable" = false;
 
+  # Graphics. WebRender, accelerated canvas, RDD ffmpeg decoding and VA-API are
+  # already on by default; these force the paths the blocklist may skip.
   "gfx.webrender.all" = true;
   "gfx.webrender.precache-shaders" = true;
-  "gfx.canvas.accelerated" = true;
+  # Not a Linux default: the first thing to revert if rendering glitches appear.
   "layers.gpu-process.enabled" = true;
   "widget.dmabuf.force-enabled" = true;
-
   "media.hardware-video-decoding.force-enabled" = true;
-  "media.ffmpeg.vaapi.enabled" = true;
-  "media.rdd-ffmpeg.enabled" = true;
+  # Experimental Wayland native compositor: video and other layers become
+  # compositor subsurfaces, which lowers power use during playback.
+  "gfx.webrender.compositor.force-enabled" = true;
 
-  "content.notify.interval" = 100000;
-
-  "browser.cache.jsbc_compression_level" = 3;
+  # Fixed 1 GiB disk cache instead of the smart-sized default.
   "browser.cache.disk.smart_size.enabled" = false;
   "browser.cache.disk.capacity" = 1048576;
-  "browser.cache.memory.capacity" = 131072;
 
-  "media.memory_cache_max_size" = 65536;
-  "media.cache_readahead_limit" = 300;
-  "media.cache_resume_threshold" = 150;
-
-  "image.mem.decode_bytes_at_a_time" = 131072;
-  "image.mem.shared.unmap.min_expiration_ms" = 120000;
-
-  "network.http.max-connections" = 900;
-  "network.http.max-persistent-connections-per-server" = 10;
-  "network.http.max-urgent-start-excessive-connections-per-host" = 5;
-  "network.http.pacing.requests.enabled" = false;
-  "network.dnsCacheExpiration" = 3600;
-  "network.ssl_tokens_cache_capacity" = 10240;
-
-  "network.dns.disablePrefetch" = false;
-  "network.dns.disablePrefetchFromHTTPS" = false;
-  "network.prefetch-next" = true;
-  "network.predictor.enabled" = true;
-  "network.predictor.enable-prefetch" = true;
-
+  # Write session state every 30 s instead of 15 s.
   "browser.sessionstore.interval" = 30000;
 
+  # AT-SPI is running for the desktop; Firefox's accessibility tree is costly.
   "accessibility.force_disabled" = 1;
   "reader.parse-on-load.enabled" = false;
   "extensions.htmlaboutaddons.recommendations.enabled" = false;
   "browser.newtabpage.activity-stream.feeds.section.highlights" = false;
-  "dom.enable_web_task_scheduling" = true;
 }

@@ -215,7 +215,13 @@
           };
 
           "org/gnome/desktop/peripherals/touchpad".tap-to-click = true;
-          "org/gnome/desktop/interface".show-battery-percentage = true;
+          "org/gnome/desktop/interface" = {
+            show-battery-percentage = true;
+            # Greyscale antialiasing with light hinting, matching fontconfig. GTK
+            # apps read these through the settings portal under niri as well.
+            font-antialiasing = "grayscale";
+            font-hinting = "slight";
+          };
           "org/gnome/desktop/wm/keybindings".close = [ "<Super>q" ];
 
           "org/gnome/settings-daemon/plugins/media-keys".search = [ "<Super>d" ];

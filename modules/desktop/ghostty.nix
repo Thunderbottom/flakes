@@ -13,6 +13,9 @@
 
           settings = {
             theme = "Ayu";
+            # io_uring waits are accounted as iowait, which made idle IO pressure
+            # read ~70%. Ghostty measures no performance difference with epoll.
+            async-backend = "epoll";
             bold-is-bright = true;
             cursor-style = "bar";
             font-family = "Nordwand Mono";

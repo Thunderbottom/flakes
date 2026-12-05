@@ -15,11 +15,8 @@
             themePackages = [ pkgs.nixos-bgrt-plymouth ];
           };
 
-          consoleLogLevel = 0;
-          kernelParams = [
-            "quiet"
-            "splash"
-          ];
+          # The NixOS plymouth module already adds "splash".
+          kernelParams = [ "quiet" ];
           loader.timeout = 0;
         };
       };

@@ -77,7 +77,15 @@
             work-sans
           ];
 
-          fontconfig.enable = true;
+          fontconfig = {
+            enable = true;
+            defaultFonts = {
+              sansSerif = [ "Inter" ];
+              serif = [ "Source Serif 4" ];
+              monospace = [ "Nordwand Mono" ];
+              emoji = [ "Noto Color Emoji" ];
+            };
+          };
         };
       };
     };
