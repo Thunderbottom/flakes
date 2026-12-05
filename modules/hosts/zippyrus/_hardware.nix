@@ -7,16 +7,14 @@ _: {
 
   boot = {
     loader.systemd-boot.configurationLimit = 3;
+    # transparent_hugepage=madvise is already the kernel default, and Zen 4 has no
+    # split-lock detection, so neither parameter is needed. amdgpu.sg_display=0
+    # was an old Phoenix flicker workaround; re-add it if the panel flickers.
     kernelParams = [
       "nowatchdog"
-      "amdgpu.sg_display=0"
-      "transparent_hugepage=madvise"
-      "split_lock_detect=off"
     ];
     blacklistedKernelModules = [
       "sp5100_tco"
     ];
   };
-
-  boot.kernel.sysctl."vm.swappiness" = 100;
 }

@@ -23,6 +23,9 @@
           dynamicBoost.enable = true;
           open = true;
           powerManagement.enable = true;
+          # Runtime D3: power the dGPU off when idle, even while clients such as the
+          # compositor hold it open.
+          powerManagement.finegrained = true;
 
           # In PRIME offload mode, apps run on the iGPU by default, so LIBVA should
           # use the iGPU's driver (set by the AMD/Intel graphics module).

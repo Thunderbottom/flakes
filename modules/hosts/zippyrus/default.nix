@@ -40,6 +40,28 @@
         DefaultTimeoutStopSec = "10s";
       };
 
+      # power-profiles-daemon and asusd already manage power. powertop --auto-tune
+      # also autosuspends USB input devices and the audio codec, causing input lag
+      # and audio pops.
+      powerManagement.powertop.enable = false;
+
+      # Start Docker on first use of its socket instead of on the boot path.
+      virtualisation.docker.enableOnBoot = false;
+
+      # boltd hits its watchdog and dumps core after every resume. It only
+      # authorises Thunderbolt/USB4 PCIe tunnels; re-enable for a TB dock.
+      services.hardware.bolt.enable = false;
+
+      # The OLED panel's subpixel layout isn't RGB stripe, and at ~240 PPI
+      # greyscale antialiasing with light hinting renders cleanest.
+      fonts.fontconfig = {
+        subpixel.rgba = "none";
+        hinting.style = "slight";
+      };
+
+      # Leftover from supergfxd; nothing manages it any more.
+      systemd.tmpfiles.rules = [ "r /etc/modprobe.d/supergfxd.conf" ];
+
       environment.systemPackages = with pkgs; [
         obsidian
         pi-coding-agent

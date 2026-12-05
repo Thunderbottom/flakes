@@ -59,14 +59,18 @@
           "/boot" = {
             device = "/dev/disk/by-uuid/${cfg.bootUUID}";
             fsType = "vfat";
+            # Root-only: the ESP holds the systemd-boot random seed.
             options = [
-              "fmask=0022"
-              "dmask=0022"
+              "fmask=0077"
+              "dmask=0077"
             ];
           };
         };
 
         swapDevices = [ ];
+
+        # discard=async already trims continuously.
+        services.fstrim.enable = false;
       };
     };
 }
