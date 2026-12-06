@@ -10,7 +10,7 @@
     {
       imports = [
         nixos.proxy
-        nixos.fail2ban
+        nixos.crowdsec-app-auth
         nixos.backup-registry
       ];
 
@@ -25,6 +25,13 @@
             owner = "paperless";
             group = "paperless";
           };
+
+          crowdsec.appAuth.paperless =
+            lib.mkIf (config.services.crowdsec.enable && config.services.paperless.enable)
+              {
+                unit = "paperless-web";
+                patterns = [ ''^.*Login failed for user `.*` from (?:private )?IP `%{IP:source_ip}`\.$'' ];
+              };
 
           services.paperless = {
             enable = true;
@@ -57,11 +64,6 @@
                 ${path}/paperless-manage document_exporter ${path}/exported
                 echo ${path}/exported/
               '';
-          };
-
-          fail2ban.paperless = {
-            failregex = ''Login failed for user `.*` from (?:IP|private IP) `<HOST>`\.$'';
-            unit = "paperless-web.service";
           };
         };
     };

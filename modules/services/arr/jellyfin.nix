@@ -10,7 +10,7 @@
     {
       imports = [
         nixos.proxy
-        nixos.fail2ban
+        nixos.crowdsec-app-auth
         nixos.backup-registry
       ];
 
@@ -78,13 +78,15 @@
             '';
           };
 
+          crowdsec.appAuth.jellyfin =
+            lib.mkIf (config.services.crowdsec.enable && config.services.jellyfin.enable)
+              {
+                patterns = [ ''^.*Authentication request for .* has been denied \(IP: "%{IP:source_ip}"\)\.$'' ];
+              };
+
           backups.jellyfin.paths = [
             config.services.jellyfin.dataDir
           ];
-
-          fail2ban.jellyfin = {
-            failregex = ''^.*Authentication request for .* has been denied \(IP: "<ADDR>"\)\.'';
-          };
         };
     };
 }

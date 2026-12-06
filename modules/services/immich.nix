@@ -10,7 +10,7 @@
     {
       imports = [
         nixos.proxy
-        nixos.fail2ban
+        nixos.crowdsec-app-auth
       ];
 
       config =
@@ -18,6 +18,13 @@
           cfg = config.profile.services.immich;
         in
         {
+
+          crowdsec.appAuth.immich =
+            lib.mkIf (config.services.crowdsec.enable && config.services.immich.enable)
+              {
+                unit = "immich-server";
+                patterns = [ "^.*Failed login attempt for user .* from ip address (?:::ffff:)?%{IP:source_ip}$" ];
+              };
 
           services.immich = {
             enable = true;
@@ -48,11 +55,6 @@
               proxy_read_timeout 600;
               proxy_send_timeout 600;
             '';
-          };
-
-          fail2ban.immich = {
-            failregex = "^.*Failed login attempt for user .* from ip address <ADDR>$";
-            unit = "immich-server.service";
           };
         };
     };

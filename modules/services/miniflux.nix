@@ -9,7 +9,7 @@
     {
       imports = [
         nixos.proxy
-        nixos.fail2ban
+        nixos.crowdsec-app-auth
       ];
 
       config =
@@ -23,6 +23,14 @@
             owner = "miniflux";
             group = "miniflux";
           };
+
+          crowdsec.appAuth.miniflux =
+            lib.mkIf (config.services.crowdsec.enable && config.services.miniflux.enable)
+              {
+                patterns = [
+                  ''^.*msg="(?:Incorrect|Invalid) username or password" (?:authentication_failed=true )?client_ip=%{IP:source_ip}(?: |$)''
+                ];
+              };
 
           services.miniflux.enable = true;
           services.miniflux.adminCredentialsFile = config.age.secrets.miniflux.path;
@@ -38,10 +46,6 @@
             locationConfig = ''
               proxy_redirect off;
             '';
-          };
-
-          fail2ban.miniflux = {
-            failregex = ''^.*msg="[^"]*(Incorrect|Invalid) username or password[^"]*".*client_ip=<ADDR>'';
           };
         };
     };

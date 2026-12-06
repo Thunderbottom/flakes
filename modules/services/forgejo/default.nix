@@ -10,8 +10,8 @@
     {
       imports = [
         nixos.proxy
+        nixos.crowdsec-app-auth
         nixos.postgresql
-        nixos.fail2ban
         nixos.backup-registry
       ];
 
@@ -90,13 +90,17 @@
             upstream = "http://localhost:${toString cfg.port}/";
           };
 
+          crowdsec.appAuth.forgejo =
+            lib.mkIf (config.services.crowdsec.enable && config.services.forgejo.enable)
+              {
+                patterns = [
+                  ''^.*(?:Failed authentication attempt|invalid credentials|Attempted access of unknown user).*? from \[?%{IP:source_ip}\]?(?::\d+)?(?:[ :].*)?$''
+                ];
+              };
+
           backups.forgejo.paths = [
             config.services.forgejo.stateDir
           ];
-
-          fail2ban.forgejo = {
-            failregex = ".*(Failed authentication attempt|invalid credentials|Attempted access of unknown user).* from <HOST>";
-          };
         };
     };
 }

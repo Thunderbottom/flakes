@@ -8,7 +8,6 @@
     {
       imports = [
         nixos.proxy
-        nixos.fail2ban
       ];
 
       services.navidrome = {
@@ -25,10 +24,6 @@
         inherit (cfg) domain;
         upstream = "http://localhost:${toString cfg.port}/";
         websockets = true;
-      };
-
-      fail2ban.navidrome = {
-        failregex = ''msg="Unsuccessful login".*X-Real-Ip:\[<HOST>\]'';
       };
     };
 }

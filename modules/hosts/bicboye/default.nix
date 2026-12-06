@@ -42,6 +42,7 @@
         nixos.qui
         nixos.bluesky-pds
         nixos.cloudflare-dyndns
+        nixos.crowdsec
         nixos.duperemove
         nixos.forgejo
         nixos.forgejo-runner
@@ -52,8 +53,9 @@
         nixos.paperless
         nixos.postgresql-backup
         ./_hardware.nix
-        ./_crowdsec.nix
       ];
+
+      crowdsec.trustedIPv4 = [ "192.168.1.0/24" ];
 
       hardware.facter = {
         enable = true;

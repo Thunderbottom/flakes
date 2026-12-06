@@ -9,7 +9,7 @@
     {
       imports = [
         nixos.proxy
-        nixos.fail2ban
+        nixos.crowdsec-app-auth
         nixos.backup-registry
       ];
 
@@ -27,16 +27,18 @@
             upstream = "http://localhost:${toString cfg.port}/";
           };
 
+          crowdsec.appAuth.seerr =
+            lib.mkIf (config.services.crowdsec.enable && config.services.seerr.enable)
+              {
+                patterns = [
+                  ''^.*\[warn\]\[API\]: Failed sign-in attempt using invalid Overseerr password \{"ip":"(?:::ffff:)?%{IP:source_ip}","email":''
+                  ''^.*\[warn\]\[Auth\]: Failed login attempt from user with incorrect Jellyfin credentials \{"account":\{"ip":"(?:::ffff:)?%{IP:source_ip}","email":''
+                ];
+              };
+
           backups.seerr.paths = [
             config.services.seerr.configDir
           ];
-
-          fail2ban.seerr = {
-            failregex = ''
-              ^.*\[warn\]\[API\]: Failed sign-in attempt using invalid Overseerr password {"ip":"<HOST>","email":
-                ^.*\[warn\]\[Auth\]: Failed login attempt from user with incorrect Jellyfin credentials {"account":{"ip":"<HOST>","email":
-            '';
-          };
         };
     };
 }
