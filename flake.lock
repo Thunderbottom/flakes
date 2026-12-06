@@ -920,15 +920,15 @@
         "treefmt-nix": "treefmt-nix_2"
       },
       "locked": {
-        "lastModified": 1795809580,
-        "narHash": "sha256-+w3vsMfVwJkBwFy2ojTiEAQ16NiTB22Wlk8nZOsEE28=",
-        "rev": "7d66e209fbcaf654caa5ee78a60e412fb8fd7621",
+        "lastModified": 1795950704,
+        "narHash": "sha256-h34UcR4otu/ZDTGW8sk/zz0DsXWcpmk91RpJbyjgh50=",
+        "rev": "9a63b316b0a12b64ee738bdc8b08029dcb85271a",
         "type": "tarball",
-        "url": "https://git.deku.moe/api/v1/repos/thunderbottom/website/archive/7d66e209fbcaf654caa5ee78a60e412fb8fd7621.tar.gz"
+        "url": "https://git.deku.moe/api/v1/repos/thunderbottom/website/archive/9a63b316b0a12b64ee738bdc8b08029dcb85271a.tar.gz"
       },
       "original": {
         "type": "tarball",
-        "url": "https://git.deku.moe/thunderbottom/website/archive/7d66e209fbcaf654caa5ee78a60e412fb8fd7621.tar.gz"
+        "url": "https://git.deku.moe/thunderbottom/website/archive/9a63b316b0a12b64ee738bdc8b08029dcb85271a.tar.gz"
       }
     },
     "nix-github-actions": {

@@ -51,7 +51,7 @@
     lanzaboote.url = "github:nix-community/lanzaboote";
     lanzaboote.inputs.nixpkgs.follows = "nixpkgs";
 
-    maych-in.url = "https://git.deku.moe/thunderbottom/website/archive/7d66e209fbcaf654caa5ee78a60e412fb8fd7621.tar.gz";
+    maych-in.url = "https://git.deku.moe/thunderbottom/website/archive/9a63b316b0a12b64ee738bdc8b08029dcb85271a.tar.gz";
     maych-in.inputs.nixpkgs.follows = "nixpkgs";
 
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
