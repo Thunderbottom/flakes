@@ -102,8 +102,6 @@
       hardware.graphics.extraPackages = [ pkgs.intel-compute-runtime ];
 
       services.cloudflare-dyndns.domains = [
-        "maych.in"
-        "ssh2rce.com"
         "bicboye.deku.moe"
       ];
 
