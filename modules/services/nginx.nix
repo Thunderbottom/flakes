@@ -5,6 +5,9 @@
       lib,
       ...
     }:
+    let
+      cloudflare = import ./_cloudflare-ips.nix { inherit lib; };
+    in
     {
       config = {
 
@@ -43,24 +46,7 @@
             }
           ''
           + ''
-            ${lib.concatMapStrings (ip: "set_real_ip_from ${ip};\n") (
-              lib.filter (line: line != "") (
-                lib.splitString "\n" ''
-                  ${lib.readFile (
-                    builtins.fetchurl {
-                      url = "https://www.cloudflare.com/ips-v4/";
-                      sha256 = "sha256-8Cxtg7wBqwroV3Fg4DbXAMdFU1m84FTfiE5dfZ5Onns=";
-                    }
-                  )}
-                  ${lib.readFile (
-                    builtins.fetchurl {
-                      url = "https://www.cloudflare.com/ips-v6/";
-                      sha256 = "sha256-np054+g7rQDE3sr9U8Y/piAp89ldto3pN9K+KCNMoKk=";
-                    }
-                  )}
-                ''
-              )
-            )}
+            ${lib.concatMapStringsSep "\n" (ip: "set_real_ip_from ${ip};") (cloudflare.v4 ++ cloudflare.v6)}
             real_ip_header CF-Connecting-IP;
           '';
         };

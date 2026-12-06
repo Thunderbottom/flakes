@@ -52,6 +52,7 @@
         nixos.paperless
         nixos.postgresql-backup
         ./_hardware.nix
+        ./_crowdsec.nix
       ];
 
       hardware.facter = {
@@ -97,8 +98,6 @@
       profile.fullName = "Bicboye Server";
 
       hardware.graphics.extraPackages = [ pkgs.intel-compute-runtime ];
-
-      services.fail2ban.ignoreIP = [ "192.168.1.0/16" ];
 
       services.cloudflare-dyndns.domains = [
         "maych.in"
@@ -150,7 +149,9 @@
               ''
               + ssh2rceHeaders
               + ''
-                return 200 "ip=$remote_addr\n";
+                content_by_lua_block {
+                  ngx.print("ip=" .. ngx.var.remote_addr .. "\n")
+                }
               '';
             };
             # Assets are not fingerprinted, so keep the cache short.
