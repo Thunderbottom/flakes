@@ -78,6 +78,9 @@
           ''
             mkdir -p "$out"
             tar -xf "$src" --strip-components=3 -C "$out" 'crowdsec-openresty-bouncer-v${webBouncerVersion}/lua/lib'
+            # Never feed CrowdSec's own ban responses back into its scenarios.
+            substituteInPlace "$out/plugins/crowdsec/ban.lua" \
+              --replace-fail 'function M.apply(...)' $'function M.apply(...)\n    ngx.var.crowdsec_loggable = "0"'
           '';
       journal = unit: labels: {
         source = "journalctl";
@@ -113,7 +116,15 @@
         nixos.crowdsec-app-auth
       ];
 
-      options.crowdsec = lib.genAttrs [ "trustedIPv4" "trustedIPv6" ] (
+      options.crowdsec = {
+        trustedDomains = lib.mkOption {
+          type = lib.types.listOf lib.types.str;
+          default = [ ];
+          example = [ "home.example.org" ];
+          description = "DNS names whose current IPv4 address is never banned, for dynamic addresses.";
+        };
+      }
+      // lib.genAttrs [ "trustedIPv4" "trustedIPv6" ] (
         option:
         lib.mkOption {
           type = lib.types.listOf lib.types.str;
@@ -246,9 +257,15 @@
               ~^([^?]+) $1;
               default /;
             }
+            # Nix asks the binary cache for every path it needs, so a client gets many
+            # 404s in normal use. CrowdSec would read those as probing.
+            map $host $crowdsec_loggable {
+              default 1;
+              ${lib.optionalString config.services.harmonia.cache.enable "${config.profile.services.harmonia.domain} 0;"}
+            }
             log_format crowdsec '$host $remote_addr - - [$time_local] "$request_method $crowdsec_path $server_protocol" '
                                 '$status $body_bytes_sent "-" "$http_user_agent"';
-            access_log ${accessLog} crowdsec;
+            access_log ${accessLog} crowdsec if=$crowdsec_loggable;
 
             # Real-IP processing runs before this. Do not pass client-supplied forwarding
             # chains to upstreams. NixOS's proxy settings populate XFF/X-Real-IP again.
@@ -308,6 +325,52 @@
           create = "0640 ${nginx.user} ${engine.group}";
           su = "${nginx.user} ${engine.group}";
           postrotate = "${lib.getExe' pkgs.systemd "systemctl"} kill -s USR1 --kill-whom=main nginx.service || true";
+        };
+
+        # Allowlisting an address also lifts any ban it already has.
+        systemd.services.crowdsec-trusted-domains = lib.mkIf (config.crowdsec.trustedDomains != [ ]) {
+          description = "Allowlist the current addresses of trusted domains in CrowdSec";
+          after = [
+            "crowdsec.service"
+            "network-online.target"
+          ];
+          wants = [ "network-online.target" ];
+          requisite = [ "crowdsec.service" ];
+          startAt = "*:0/5";
+          path = [
+            pkgs.dnsutils
+            pkgs.jq
+            pkgs.util-linux
+          ];
+          serviceConfig.Type = "oneshot";
+          script = ''
+            cscli() { runuser -u ${engine.user} -- ${lib.getExe' engine.package "cscli"} "$@"; }
+            list=trusted-domains
+
+            # Ask a public resolver, as the LAN may answer with a local address. Keep the
+            # current entries if any lookup fails.
+            wanted=
+            for domain in ${lib.escapeShellArgs config.crowdsec.trustedDomains}; do
+              found=$(dig +short +time=3 +tries=2 A "$domain" @1.1.1.1 | grep -E '^[0-9]+(\.[0-9]+){3}$') || {
+                echo "could not resolve $domain" >&2
+                exit 1
+              }
+              wanted+="$found"$'\n'
+            done
+
+            if ! current=$(cscli allowlists inspect "$list" -o json 2>/dev/null); then
+              cscli allowlists create "$list" -d "Addresses of crowdsec.trustedDomains"
+              current='{"items":[]}'
+            fi
+            current=$(jq -r '.items[]?.value' <<< "$current")
+
+            for ip in $wanted; do
+              grep -qxF "$ip" <<< "$current" || cscli allowlists add "$list" "$ip"
+            done
+            for ip in $current; do
+              grep -qxF "$ip" <<< "$wanted" || cscli allowlists remove "$list" "$ip"
+            done
+          '';
         };
 
         systemd.services.crowdsec-nginx-register = {

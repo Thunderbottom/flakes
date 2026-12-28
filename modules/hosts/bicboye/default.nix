@@ -55,7 +55,11 @@
         ./_hardware.nix
       ];
 
-      crowdsec.trustedIPv4 = [ "192.168.1.0/24" ];
+      crowdsec = {
+        trustedIPv4 = [ "192.168.1.0/24" ];
+        # LAN clients that use the public domains arrive from the home address.
+        trustedDomains = config.services.cloudflare-dyndns.domains;
+      };
 
       hardware.facter = {
         enable = true;
