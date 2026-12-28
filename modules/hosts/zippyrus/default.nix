@@ -1,15 +1,23 @@
 { nixos, ... }:
 {
   configurations.nixos.zippyrus.module =
-    { lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     {
       imports = [
         nixos.laptop
         nixos.lanzaboote
         nixos.plymouth
         nixos.docker
-        nixos.gnome
-        nixos.niri
+        nixos.niri # Keep a known-good session available during the Umbriel cutover.
+        nixos.umbriel
+        nixos.luciole
+        nixos.noctalia-greeter
+        nixos.noctalia-graphite
         nixos.proton
         nixos.autofirma
         nixos.yubico
@@ -20,6 +28,44 @@
         nixos.btrfs-standard-layout
         ./_hardware.nix
       ];
+
+      services.displayManager.noctalia-greeter.settings.session.default = "Umbriel";
+      services.speechd.enable = false;
+      umbriel.settings.output."eDP-1" = {
+        scale = 1.25;
+        # A first window has room for browser/editor chrome on the laptop;
+        # external displays still default to two equal side-by-side columns.
+        layout.scrolling.default_extent_fraction = 0.66667;
+      };
+      # Its preferred mode is 60 Hz, so ask for the fastest one (4K at 240 Hz).
+      # Centred above the laptop, in logical pixels.
+      umbriel.settings.output."GIGA-BYTE TECHNOLOGY CO., LTD. AORUS FO32U2P 25470B000839" = {
+        mode = "highest_resolution";
+        position = [
+          (-768)
+          (-2160)
+        ];
+      };
+
+      # Both GPUs expose backlights; eDP-1 is physically attached to the AMD GPU.
+      home-manager.users.${config.profile.username}.programs.noctalia.settings = {
+        brightness = {
+          minimum_brightness = 0.02;
+          monitor."eDP-1" = {
+            backend = "backlight";
+            backlight_device = "amdgpu_bl1";
+          };
+        };
+        battery.warning_threshold = 15;
+      };
+
+      # Grayscale photo of trees and clouds — Stone Hood.
+      # https://unsplash.com/photos/FbzHP_oM9fI
+      stylix.image = pkgs.fetchurl {
+        name = "stone-hood-trees-and-clouds.jpg";
+        url = "https://images.unsplash.com/photo-1614626477463-9ed76db5618e?w=3840&q=88&fm=jpg";
+        hash = "sha256-RVfauBCMbac+mFqzTIMVRhm9yZEutOE/Vb1WKqr85P0=";
+      };
 
       hardware = {
         facter = {
