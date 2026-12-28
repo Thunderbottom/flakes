@@ -1,4 +1,4 @@
-{ inputs, nixos, ... }:
+{ nixos, ... }:
 {
   # Graphite on the Noctalia desktop: shell palette and bar, login screen, Umbriel
   # decorations and Luciole. Noctalia also owns light/dark mode: switching it
@@ -32,25 +32,8 @@
       lockTint = 0.45;
       uiFont = "${fonts.sansSerif.name} ${toString fonts.sizes.desktop}";
 
-      # Stylix's own base16-helix template, rendered for both variants. Without a
-      # background colour, Helix inherits the terminal surface. Keep comments
-      # readable without making the shared outline/indent-guide token heavier.
-      # Use the terminal's dim-text colour for whitespace: Ghostty replaces
-      # base03 with black or white when it falls below minimum-contrast.
       helixTheme =
-        name: scheme:
-        let
-          rendered = (config.stylix.base16.mkSchemeAttrs (removeAttrs scheme [ "ansi" ])) {
-            templateRepo = inputs.stylix.inputs.base16-helix;
-            target = "base16";
-          };
-          dimText = builtins.elemAt scheme.ansi 8;
-        in
-        pkgs.runCommandLocal "graphite-${name}-helix.toml" { } ''
-          sed -e 's/,\? bg = "base00"//g' \
-              -e '/^"comment" = /s/"base03"/"base04"/' \
-              -e '/^"ui\.virtual\.whitespace" = /s/"base03"/"${dimText}"/' <${rendered} >$out
-        '';
+        name: scheme: toml.generate "graphite-${name}-helix.toml" (import ./_graphite-helix.nix scheme);
 
       # Helix reloads its config and theme on SIGUSR1. Nixpkgs' wrapper runs it as
       # `.hx-wrapped`; match exact names, since SIGUSR1 kills processes without a handler.
