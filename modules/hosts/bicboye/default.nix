@@ -76,10 +76,6 @@
       # scrubs of one filesystem cancel each other.
       services.btrfs.autoScrub.fileSystems = [ "/storage/media" ];
 
-      # Postgres + many concurrent services with plenty of headroom (32GB RAM) -
-      # prefer reclaiming cache over swapping active service memory.
-      boot.kernel.sysctl."vm.swappiness" = 10;
-
       networking = {
         interfaces.enp2s0 = {
           useDHCP = lib.mkDefault true;
