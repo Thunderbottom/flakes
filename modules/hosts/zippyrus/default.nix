@@ -98,6 +98,8 @@
 
       # Start Docker on first use of its socket instead of on the boot path.
       virtualisation.docker.enableOnBoot = false;
+      # The weekly prune would start the daemon and leave it running.
+      virtualisation.docker.autoPrune.enable = lib.mkForce false;
 
       # boltd hits its watchdog and dumps core after every resume. It only
       # authorises Thunderbolt/USB4 PCIe tunnels; re-enable for a TB dock.
