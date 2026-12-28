@@ -86,9 +86,9 @@
         DefaultTimeoutStopSec = "10s";
       };
 
-      # power-profiles-daemon and asusd already manage power. powertop --auto-tune
-      # also autosuspends USB input devices and the audio codec, causing input lag
-      # and audio pops.
+      # Let power-profiles-daemon own profile selection and EPP; keep ASUS hardware controls.
+      services.asusd.asusdConfig.source = ./_asusd.ron;
+      # powertop --auto-tune autosuspends USB input devices and the audio codec.
       powerManagement.powertop.enable = false;
 
       # Start Docker on first use of its socket instead of on the boot path.
