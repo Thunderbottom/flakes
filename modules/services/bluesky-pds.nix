@@ -7,7 +7,10 @@
       ...
     }:
     {
-      imports = [ nixos.nginx ];
+      imports = [
+        nixos.nginx
+        nixos.backup-registry
+      ];
 
       config =
         let
@@ -33,6 +36,8 @@
               PDS_HOSTNAME = cfg.domain;
             };
           };
+          backups.bluesky-pds.paths = [ config.services.bluesky-pds.settings.PDS_DATA_DIRECTORY ];
+
           services.nginx = {
             virtualHosts = {
               "${cfg.domain}" = {

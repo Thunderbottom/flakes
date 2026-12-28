@@ -7,7 +7,10 @@
       ...
     }:
     {
-      imports = [ nixos.proxy ];
+      imports = [
+        nixos.proxy
+        nixos.backup-registry
+      ];
 
       config =
         let
@@ -27,6 +30,9 @@
             enable-signup = false;
             enable-reservations = true;
           };
+
+          # Users and access rules; the message cache is disposable.
+          backups.ntfy-sh.paths = [ config.services.ntfy-sh.settings.auth-file ];
 
           proxy.ntfy-sh = {
             inherit (cfg) domain;

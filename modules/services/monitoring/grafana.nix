@@ -8,7 +8,10 @@
       ...
     }:
     {
-      imports = [ nixos.proxy ];
+      imports = [
+        nixos.proxy
+        nixos.backup-registry
+      ];
 
       config =
         let
@@ -51,6 +54,8 @@
               };
             };
           };
+
+          backups.grafana.paths = [ config.services.grafana.dataDir ];
 
           proxy.grafana = {
             inherit (cfg) domain;
