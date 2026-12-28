@@ -410,6 +410,11 @@
                   enabled = true;
                   tint_intensity = 0.0;
                 };
+                # Warmer after sunset at the location chosen in Noctalia's settings.
+                nightlight = {
+                  enabled = true;
+                  temperature_night = 4000;
+                };
                 # The scrolling layout, overview and launcher cover what a dock would.
                 dock.enabled = false;
                 control_center = {
@@ -445,6 +450,8 @@
                   start = [
                     "launcher"
                     "graphite-workspaces"
+                    # Not next to the clock, which would shift as titles change.
+                    "graphite-media"
                   ];
                   center = [ "graphite-clock" ];
                   end = [
@@ -475,6 +482,13 @@
                     focused_color = "primary";
                     occupied_color = "secondary";
                     empty_color = "outline_variant";
+                  };
+                  graphite-media = {
+                    type = "media";
+                    hide_when_no_media = true;
+                    max_length = 220;
+                    actions.left = "media toggle";
+                    actions.right = "panel-toggle control-center media";
                   };
                   graphite-battery = {
                     type = "battery";
