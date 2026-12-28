@@ -32,7 +32,6 @@
         programs.fish.interactiveShellInit = ''
           set fish_greeting
           ${pkgs.nix-index}/etc/profile.d/command-not-found.sh | source
-          ${pkgs.starship}/bin/starship init fish | source
         '';
 
         programs.fish.plugins = [
