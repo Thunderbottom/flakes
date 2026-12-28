@@ -7,6 +7,75 @@
       pkgs,
       ...
     }:
+    let
+      # The same lock screen on every display: date, time and a compact login box
+      # around the centre. Sizes are logical pixels.
+      lockscreenWidgets =
+        lib.concatMapAttrs
+          (
+            output:
+            { width, height }:
+            let
+              place = offset: {
+                inherit output;
+                cx = width / 2.0;
+                cy = height / 2.0 + offset;
+                rotation = 0.0;
+                placement_width = width;
+                placement_height = height;
+              };
+              clock =
+                offset: format:
+                place offset
+                // {
+                  type = "clock";
+                  box_width = 704.0;
+                  box_height = 128.0;
+                  settings = {
+                    inherit format;
+                    color = "on_surface";
+                    background_opacity = 0.0;
+                    background_padding = 8;
+                  };
+                };
+            in
+            {
+              "lockscreen-date@${output}" = clock (-144) "{:%a %d %b}";
+              "lockscreen-time@${output}" = clock (-64) "{:%H:%M}";
+              "lockscreen-login-box@${output}" = place 83 // {
+                type = "login_box";
+                box_width = 400.0;
+                box_height = 70.0;
+                settings = {
+                  layout = "compact";
+                  background_opacity = 0.0;
+                  background_radius = 12.0;
+                  input_opacity = 1.0;
+                  input_radius = 6.0;
+                  center_password_text = false;
+                  show_caps_lock = true;
+                  show_keyboard_layout = false;
+                  show_login_button = true;
+                  show_media = false;
+                  show_password_reveal = true;
+                  show_session_buttons = false;
+                  show_unlock_hint = false;
+                  show_weather = false;
+                };
+              };
+            }
+          )
+          {
+            "eDP-1" = {
+              width = 2304.0;
+              height = 1440.0;
+            };
+            "DP-2" = {
+              width = 3840.0;
+              height = 2160.0;
+            };
+          };
+    in
     {
       imports = [
         nixos.laptop
@@ -62,6 +131,12 @@
           };
         };
         battery.warning_threshold = 15;
+        lockscreen_widgets = {
+          enabled = true;
+          schema_version = 2;
+          widget_order = lib.attrNames lockscreenWidgets;
+          widget = lockscreenWidgets;
+        };
       };
 
       # Grayscale photo of trees and clouds — Stone Hood.

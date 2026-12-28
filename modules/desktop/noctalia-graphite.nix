@@ -27,6 +27,9 @@
         blur = 0.24;
         tint = 0.22;
       };
+      # The lock screen also has a dark variant. Over this mid-grey wallpaper its
+      # light text needs a stronger tint than the always-light greeter.
+      lockTint = 0.45;
       uiFont = "${fonts.sansSerif.name} ${toString fonts.sizes.desktop}";
 
       # Stylix's own base16-helix template, rendered for both variants. Without a
@@ -401,7 +404,7 @@
                 notification.follow_focused_output = true;
                 lockscreen = {
                   blur_intensity = authBackdrop.blur;
-                  tint_intensity = authBackdrop.tint;
+                  tint_intensity = lockTint;
                   tint_color = "surface";
                   transition = [ "fade" ];
                   transition_duration = 450;
