@@ -22,10 +22,6 @@
         };
 
         nix = {
-          registry = lib.mapAttrs (_: value: { flake = value; }) inputs;
-
-          nixPath = lib.mapAttrsToList (key: value: "${key}=${value.to.path}") config.nix.registry;
-
           package = pkgs.nixVersions.latest;
 
           # Deduplicate the store on a timer instead of on every build/substitution.
@@ -53,9 +49,6 @@
             flake-registry = "/etc/nix/registry.json";
             # Increase http connections (from 25 to 50) for binary cache.
             http-connections = 50;
-            # Avoid unwanted garbage collection while using nix-direnv.
-            keep-outputs = true;
-            keep-derivations = true;
             min-free = 5368709120;
             max-free = 10737418240;
             trusted-users = [
