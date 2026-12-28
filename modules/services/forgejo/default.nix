@@ -88,7 +88,24 @@
           proxy.forgejo = {
             inherit (cfg) domain;
             upstream = "http://127.0.0.1:${toString cfg.port}/";
+            # Forgejo builds an archive for every commit a crawler asks for, and they
+            # come from too many addresses to ban. Only serve archives to clients with
+            # a session or a token, except for repositories fetched as flake inputs.
+            extraLocations."~ ^/(?!thunderbottom/(website|toasters)/)(api/v1/repos/)?[^/]+/[^/]+/archive/" = {
+              proxyPass = "http://127.0.0.1:${toString cfg.port}";
+              extraConfig = ''
+                if ($forgejo_anonymous) {
+                  return 403;
+                }
+              '';
+            };
           };
+          services.nginx.commonHttpConfig = ''
+            map "$http_cookie$http_authorization" $forgejo_anonymous {
+              default 0;
+              "" 1;
+            }
+          '';
 
           crowdsec.appAuth.forgejo =
             lib.mkIf (config.services.crowdsec.enable && config.services.forgejo.enable)
