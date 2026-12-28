@@ -367,11 +367,26 @@
                   button_borders = false;
                   card_borders = false;
                   shadow.alpha = 0.32;
-                  panel.transparency_mode = "soft";
+                  panel = {
+                    transparency_mode = "soft";
+                    floating_layer = "top";
+                    clipboard_placement = "attached";
+                    clipboard_position = "auto";
+                    control_center_placement = "floating";
+                    session_placement = "floating";
+                    open_near_click_clipboard = true;
+                    open_near_click_control_center = true;
+                    open_near_click_session = true;
+                  };
+                  umbriel_audio_provider_enabled = true;
                   window_switcher = {
                     style = "compact";
                     mru = true;
+                    show_all_outputs = false;
+                    show_app_icon = false;
                   };
+                  screenshot.confirm_region = true;
+                  session.show_shortcuts = false;
                   # Typing in the overview searches apps.
                   umbriel_overview_type_to_launch_enabled = true;
                   # Super+Space: an app grid.
@@ -391,9 +406,14 @@
                   transition = [ "fade" ];
                   transition_duration = 450;
                 };
+                backdrop = {
+                  enabled = true;
+                  tint_intensity = 0.0;
+                };
                 # The scrolling layout, overview and launcher cover what a dock would.
                 dock.enabled = false;
                 control_center = {
+                  show_shortcut_labels = false;
                   show_session_button = false; # Session lives in the shortcut grid.
                   shortcuts = map (type: { inherit type; }) [
                     "wifi"
