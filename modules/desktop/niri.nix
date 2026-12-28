@@ -32,7 +32,12 @@
     };
 
   flake.modules.homeManager.niri =
-    { lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     {
       programs.noctalia = {
         enable = true;
@@ -77,7 +82,7 @@
       '';
 
       xdg.configFile."niri/config.kdl".text = ''
-        spawn-at-startup "noctalia"
+        ${lib.optionalString (!config.programs.noctalia.systemd.enable) ''spawn-at-startup "noctalia"''}
         // Any external display goes above the laptop, including after hotplug.
         spawn-at-startup "${pkgs.python3}/bin/python3" "${./niri/outputs.py}"
         prefer-no-csd
@@ -200,6 +205,7 @@
             // Noctalia, see https://docs.noctalia.dev/noctalia/compositor-settings/niri/
             Mod+Space { spawn-sh "noctalia msg panel-toggle launcher"; }
             Mod+S { spawn-sh "noctalia msg panel-toggle control-center"; }
+            Mod+Shift+V { spawn-sh "noctalia msg panel-toggle clipboard"; }
             Mod+Comma { spawn-sh "noctalia msg settings-toggle"; }
             Mod+L { spawn-sh "noctalia msg session lock"; }
             XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "noctalia msg volume-up"; }
@@ -244,7 +250,8 @@
             lid-close { spawn "noctalia" "msg" "session" "lock-and-suspend"; }
         }
 
-        include "noctalia.kdl"
+        // On first login the shell may not have rendered its palette yet.
+        include optional=true "noctalia.kdl"
       '';
     };
 }
