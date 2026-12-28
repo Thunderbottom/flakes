@@ -110,8 +110,8 @@ _: {
       device = "/dev/disk/by-uuid/B731-09A3";
       fsType = "vfat";
       options = [
-        "fmask=0022"
-        "dmask=0022"
+        "fmask=0077"
+        "dmask=0077"
       ];
     };
 
@@ -119,13 +119,15 @@ _: {
       device = "/dev/disk/by-uuid/8cf1e73e-39fe-4e5d-a2ec-652e51931f27";
       fsType = "btrfs";
       options = [
-        "compress-force=zstd:3" # Level 3 for good compression on media storage
+        "compress=zstd:3" # Skips data that does not compress, such as video
         "noatime" # Don't update access times
         "nodiratime" # Don't update directory access times
         "space_cache=v2" # Faster free space cache
         "commit=120" # Longer commit interval for large files
-        "autodefrag" # Auto-defrag for media files
-        "user"
+        # No autodefrag: rewriting extents undoes duperemove's deduplication.
+        "nosuid"
+        "nodev"
+        "noexec"
       ];
     };
   };
