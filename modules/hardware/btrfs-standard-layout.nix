@@ -44,6 +44,9 @@
         boot.initrd.luks.devices."cryptroot" = {
           device = "/dev/disk/by-uuid/${cfg.luksUUID}";
           bypassWorkqueues = true;
+          # dm-crypt drops discards by default, which would make discard=async a no-op.
+          # The cost: unused blocks are recognisable on the raw disk.
+          allowDiscards = true;
         };
 
         # Standard btrfs subvolume layout

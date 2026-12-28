@@ -1,6 +1,10 @@
 _: {
   boot = {
-    initrd.luks.devices."cryptroot".device = "/dev/disk/by-uuid/e570c2be-65df-4208-9cac-a03de08a6209";
+    initrd.luks.devices."cryptroot" = {
+      device = "/dev/disk/by-uuid/e570c2be-65df-4208-9cac-a03de08a6209";
+      # Let TRIM through to the SSD; dm-crypt drops discards by default.
+      allowDiscards = true;
+    };
     kernelParams = [
       # Reduce PCIe link power-state transition latency for the NVMe/NIC,
       # matching the server profile's throughput-over-power-savings intent.
