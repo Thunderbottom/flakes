@@ -49,9 +49,9 @@
   "layers.gpu-process.enabled" = true;
   "widget.dmabuf.force-enabled" = true;
   "media.hardware-video-decoding.force-enabled" = true;
-  # Experimental Wayland native compositor: video and other layers become
-  # compositor subsurfaces, which lowers power use during playback.
-  "gfx.webrender.compositor.force-enabled" = true;
+  # Don't force the experimental Wayland compositor: it may tint Meet's
+  # camera preview. Explicitly clear the previous override in existing profiles.
+  "gfx.webrender.compositor.force-enabled" = false;
 
   # Fixed 1 GiB disk cache instead of the smart-sized default.
   "browser.cache.disk.smart_size.enabled" = false;
