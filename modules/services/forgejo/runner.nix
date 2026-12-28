@@ -27,6 +27,12 @@
           file = config.profile.secrets.services.forgejo.actions-runner.token.file;
         };
 
+        # The cache directory below. DynamicUser needs systemd to create and own it.
+        systemd.services.forgejo-runner-default.serviceConfig.CacheDirectory = "forgejo-runner";
+
+        # Reach the local Forgejo directly instead of through the public address.
+        networking.hosts."127.0.0.1" = [ cfg.domain ];
+
         services.forgejo-runner = {
           instances.default = {
             enable = true;
