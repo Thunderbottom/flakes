@@ -13,6 +13,7 @@
         git
         gnome-dconf
         helix
+        helix-ide
         tmux
       ];
 

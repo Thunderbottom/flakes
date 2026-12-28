@@ -10,21 +10,6 @@
       config = {
         programs.helix = {
           enable = true;
-          extraPackages = with pkgs; [
-            clippy
-            nil
-            gopls
-            gotools
-            harper
-            lldb
-            marksman
-            nixfmt
-            pyright
-            ruff
-            rust-analyzer
-            shellcheck
-          ];
-
           defaultEditor = true;
 
           settings = {
@@ -102,6 +87,31 @@
               indent-guides.render = true;
             };
           };
+        };
+      };
+    };
+
+  # Language servers, formatters and debuggers: several GiB, so only for machines
+  # used for development.
+  flake.modules.homeManager.helix-ide =
+    { lib, pkgs, ... }:
+    {
+      config = {
+        programs.helix = {
+          extraPackages = with pkgs; [
+            clippy
+            nil
+            gopls
+            gotools
+            harper
+            lldb
+            marksman
+            nixfmt
+            pyright
+            ruff
+            rust-analyzer
+            shellcheck
+          ];
 
           languages = {
             language = [
@@ -124,7 +134,7 @@
                 name = "markdown";
                 auto-format = true;
                 language-servers = [
-                  "harper"
+                  "harper-ls"
                   "marksman"
                 ];
               }
@@ -195,7 +205,8 @@
                 args = [ "--stdio" ];
               };
               ruff = {
-                command = "${pkgs.ruff}/bin/ruff-lsp";
+                command = lib.getExe pkgs.ruff;
+                args = [ "server" ];
               };
               rust-analyzer = {
                 command = lib.getExe pkgs.rust-analyzer;
