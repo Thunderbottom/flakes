@@ -15,7 +15,8 @@
             hashfile = "/storage/duperemove.hash";
             paths = [ "/storage/media" ];
             extraArgs = "-dr";
-            systemdInterval = "daily";
+            # Clear of the midnight backups and scrubs.
+            systemdInterval = "Wed 03:00";
           };
         in
         {
