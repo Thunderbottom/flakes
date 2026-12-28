@@ -120,6 +120,9 @@
             "Mod+S" = shell "panel-toggle control-center";
             "Mod+Shift+V" = shell "panel-toggle clipboard";
             "Mod+Comma" = shell "settings-toggle";
+            "Mod+N" = shell "notification-dnd-toggle";
+            "Mod+Shift+T" = shell "theme-mode-toggle";
+            "Mod+Shift+A" = shell "annotate";
             "Mod+L" = shell "session lock";
             "Alt+Tab" = shell "window-switcher hold";
             "Alt+Shift+Tab" = shell "window-switcher hold reverse";
@@ -128,8 +131,22 @@
             XF86AudioMute = (unlockedMediaKey "volume-mute") // {
               repeat = false;
             };
+            XF86AudioMicMute = (unlockedMediaKey "mic-mute") // {
+              repeat = false;
+            };
+            XF86AudioPlay = (unlockedMediaKey "media toggle") // {
+              repeat = false;
+            };
+            XF86AudioNext = (unlockedMediaKey "media next") // {
+              repeat = false;
+            };
+            XF86AudioPrev = (unlockedMediaKey "media previous") // {
+              repeat = false;
+            };
             XF86MonBrightnessUp = unlockedMediaKey "brightness-up";
             XF86MonBrightnessDown = unlockedMediaKey "brightness-down";
+            XF86KbdBrightnessUp = unlockedMediaKey "keyboard-backlight-up";
+            XF86KbdBrightnessDown = unlockedMediaKey "keyboard-backlight-down";
 
             "Mod+Return" = "spawn ${lib.getExe pkgs.ghostty}";
             "Mod+Q" = "window-close";
