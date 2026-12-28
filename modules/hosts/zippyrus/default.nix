@@ -33,6 +33,11 @@
       services.speechd.enable = false;
       umbriel.settings.output."eDP-1" = {
         scale = 1.25;
+        # Explicit, or it is placed to the right of the monitor positioned below.
+        position = [
+          0
+          0
+        ];
         # A first window has room for browser/editor chrome on the laptop;
         # external displays still default to two equal side-by-side columns.
         layout.scrolling.default_extent_fraction = 0.66667;
