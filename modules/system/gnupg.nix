@@ -12,6 +12,10 @@
 
         programs.gnupg.agent = {
           enable = true;
+          settings = {
+            default-cache-ttl = 86400;
+            max-cache-ttl = 86400;
+          };
         };
 
         environment.systemPackages = [ pkgs.gnupg ];
