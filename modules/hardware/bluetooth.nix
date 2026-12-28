@@ -13,7 +13,6 @@
           powerOnBoot = false;
           settings = {
             General = {
-              Enable = "Source,Sink,Media,Socket";
               # Enable battery charge levels for bluetooth devices.
               Experimental = true;
               KernelExperimental = true;
