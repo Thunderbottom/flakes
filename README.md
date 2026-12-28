@@ -37,4 +37,4 @@ The flake uses [flake-parts](https://flake.parts/) and the [dendritic pattern](h
   sudo nixos-rebuild switch --flake .#HOST
   ```
 
-  For remote deployment with [deploy-rs](https://github.com/serokell/deploy-rs), run `deploy .#HOST` from the checkout. The repository's deploy profiles require root SSH access.
+  For remote deployment with [deploy-rs](https://github.com/serokell/deploy-rs), run `deploy .#HOST` from the checkout. It logs in as the host's own user and asks for the sudo password.

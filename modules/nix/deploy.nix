@@ -8,7 +8,10 @@
   flake = {
     deploy.nodes = lib.mapAttrs (hostName: _: {
       hostname = hostName;
-      sshUser = "root";
+      # Root cannot log in over SSH; activate through sudo, asking for its password.
+      sshUser = config.flake.nixosConfigurations.${hostName}.config.profile.username;
+      user = "root";
+      interactiveSudo = true;
       profiles.system.path =
         inputs.deploy-rs.lib.x86_64-linux.activate.nixos
           config.flake.nixosConfigurations.${hostName};
