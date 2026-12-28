@@ -132,8 +132,6 @@
           };
         };
 
-        systemd.services.irqbalance.serviceConfig.ProtectKernelTunables = "no";
-
         services.journald.settings.Journal = {
           SystemMaxUse = "500M";
           SystemMaxFileSize = "50M";
