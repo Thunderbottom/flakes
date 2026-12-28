@@ -44,7 +44,7 @@
             bind - split-window -v -c "#{pane_current_path}"
             bind c new-window -c "#{pane_current_path}"
 
-            set -g default-terminal "screen-256color"
+            set -g default-terminal "tmux-256color"
           '';
         };
       };
