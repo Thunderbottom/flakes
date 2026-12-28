@@ -62,7 +62,14 @@
         trustedDomains = config.services.cloudflare-dyndns.domains;
       };
 
-      failureAlerts.units = [ "duperemove" ];
+      failureAlerts = {
+        units = [ "duperemove" ];
+        diskSpace.paths = [
+          "/"
+          "/boot"
+          "/storage/media"
+        ];
+      };
 
       hardware.facter = {
         enable = true;
