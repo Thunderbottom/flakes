@@ -67,7 +67,7 @@
       hardware.facter = {
         enable = true;
         reportPath = ./facter.json;
-        # Graphics stack is owned by nixos.intel-graphics (and the jellyfin override).
+        # Graphics stack is owned by nixos.intel-graphics.
         detected.graphics.enable = false;
       };
 

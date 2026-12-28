@@ -65,10 +65,6 @@
             ];
           };
 
-          nixpkgs.config.packageOverrides = pkgs: {
-            intel-vaapi-driver = pkgs.intel-vaapi-driver.override { enableHybridCodec = true; };
-          };
-
           proxy.jellyfin = {
             inherit (cfg) domain;
             upstream = "http://localhost:${toString cfg.port}/";
