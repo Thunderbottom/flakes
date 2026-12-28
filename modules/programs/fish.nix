@@ -88,7 +88,7 @@
 
               directory = {
                 # removes the read_only symbol from the format, it doesn't play nicely with my folder icon
-                format = "[ ](bold green) [$path]($style) ";
+                format = lib.mkDefault "[ ](bold green) [$path]($style) ";
               };
 
               git_commit.commit_hash_length = 7;

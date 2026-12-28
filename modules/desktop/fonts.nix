@@ -79,7 +79,8 @@
 
           fontconfig = {
             enable = true;
-            defaultFonts = {
+            # Defaults only; a theme (e.g. Stylix) replaces them outright.
+            defaultFonts = lib.mapAttrs (_: lib.mkDefault) {
               sansSerif = [ "Inter" ];
               serif = [ "Source Serif 4" ];
               monospace = [ "Nordwand Mono" ];

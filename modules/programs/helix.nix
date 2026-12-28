@@ -13,7 +13,7 @@
           defaultEditor = true;
 
           settings = {
-            theme = "ayu_dark";
+            theme = lib.mkDefault "ayu_dark"; # a theme (e.g. Stylix) may replace this
             editor = {
               line-number = "relative";
               cursorline = true;

@@ -103,7 +103,8 @@
     }:
     {
       config = {
-        home.pointerCursor = {
+        # Defaults: themed hosts (e.g. Stylix) set their own cursor.
+        home.pointerCursor = lib.mapAttrs (_: lib.mkDefault) {
           enable = true;
           package = pkgs.bibata-cursors;
           name = "Bibata-Modern-Classic";
@@ -229,7 +230,8 @@
 
         gtk = {
           enable = true;
-          iconTheme = {
+          # Default only: themed hosts (e.g. Stylix) choose their own icons.
+          iconTheme = lib.mkDefault {
             package = pkgs.adwaita-icon-theme;
             name = "Adwaita";
           };
