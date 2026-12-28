@@ -9,13 +9,19 @@
     }:
     {
       config = {
-        nix = {
-          gc = {
-            automatic = true;
-            dates = "daily";
-            options = "--delete-older-than 7d";
+        # Weekly, always keeping a few generations to roll back to. nix.gc deletes by
+        # age alone, which leaves only the running one after a week without deploys.
+        programs.nh = {
+          enable = true;
+          clean = {
+            enable = true;
+            dates = "weekly";
+            # Leave direnv and CI roots alone.
+            extraArgs = "--keep 5 --keep-since 14d --no-gcroots";
           };
+        };
 
+        nix = {
           registry = lib.mapAttrs (_: value: { flake = value; }) inputs;
 
           nixPath = lib.mapAttrsToList (key: value: "${key}=${value.to.path}") config.nix.registry;
@@ -23,7 +29,10 @@
           package = pkgs.nixVersions.latest;
 
           # Deduplicate the store on a timer instead of on every build/substitution.
-          optimise.automatic = true;
+          optimise = {
+            automatic = true;
+            dates = [ "weekly" ];
+          };
 
           settings = {
             # Accept flake configuration without prompting.
