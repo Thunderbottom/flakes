@@ -126,6 +126,19 @@
               set -g fish_color_search_match --reverse
             ''
           );
+          # Delta's own colours are fixed hex values for one background.
+          programs.delta.options = lib.mkIf config.programs.delta.enable {
+            syntax-theme = "ansi";
+            minus-style = "red";
+            minus-emph-style = "reverse red";
+            plus-style = "green";
+            plus-emph-style = "reverse green";
+            line-numbers-zero-style = "brightblack";
+            line-numbers-minus-style = "red";
+            line-numbers-plus-style = "green";
+            line-numbers-left-style = "brightblack";
+            line-numbers-right-style = "brightblack";
+          };
           programs.starship.settings.directory = lib.mkIf config.programs.starship.enable {
             style = "bold blue";
             format = "[$path]($style) ";
