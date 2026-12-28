@@ -86,6 +86,11 @@
         DefaultTimeoutStopSec = "10s";
       };
 
+      services.ollama = {
+        enable = true;
+        package = pkgs.ollama-cuda;
+      };
+
       # Let power-profiles-daemon own profile selection and EPP; keep ASUS hardware controls.
       services.asusd.asusdConfig.source = ./_asusd.ron;
       # powertop --auto-tune autosuspends USB input devices and the audio codec.
