@@ -41,7 +41,8 @@
           };
 
           backups.audiobookshelf.paths = [
-            config.services.audiobookshelf.dataDir
+            # dataDir is relative to /var/lib.
+            "/var/lib/${config.services.audiobookshelf.dataDir}"
           ];
         };
     };
