@@ -36,13 +36,13 @@
           services.miniflux.adminCredentialsFile = config.age.secrets.miniflux.path;
 
           services.miniflux.config = {
-            LISTEN_ADDR = "localhost:${toString cfg.port}";
+            LISTEN_ADDR = "127.0.0.1:${toString cfg.port}";
             BASE_URL = "https://${cfg.domain}";
           };
 
           proxy.miniflux = {
             inherit (cfg) domain;
-            upstream = "http://localhost:${toString cfg.port}";
+            upstream = "http://127.0.0.1:${toString cfg.port}";
             locationConfig = ''
               proxy_redirect off;
             '';

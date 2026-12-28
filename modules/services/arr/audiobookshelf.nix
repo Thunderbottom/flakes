@@ -33,7 +33,7 @@
 
           proxy.audiobookshelf = {
             inherit (cfg) domain;
-            upstream = "http://localhost:${toString config.services.audiobookshelf.port}/";
+            upstream = "http://127.0.0.1:${toString config.services.audiobookshelf.port}/";
             websockets = true;
             locationConfig = ''
               client_max_body_size 10240M;

@@ -67,7 +67,7 @@
 
           proxy.jellyfin = {
             inherit (cfg) domain;
-            upstream = "http://localhost:${toString cfg.port}/";
+            upstream = "http://127.0.0.1:${toString cfg.port}/";
             websockets = true;
             locationConfig = ''
               proxy_hide_header X-Frame-Options;
