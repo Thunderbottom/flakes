@@ -32,6 +32,7 @@ in
   "services/mailserver/watashi.age".publicKeys = thunderbottom ++ smolboye;
   "services/mailserver/noreply.age".publicKeys = thunderbottom ++ smolboye;
   "services/miniflux/password.age".publicKeys = thunderbottom ++ bicboye;
+  "services/ntfy-sh/alerts.age".publicKeys = thunderbottom ++ bicboye;
   "services/paperless/password.age".publicKeys = users ++ bicboye;
   "services/qui/session-secret.age".publicKeys = thunderbottom ++ bicboye;
   "services/unifi-unpoller/password.age".publicKeys = users ++ bicboye;

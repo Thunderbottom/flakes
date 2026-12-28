@@ -44,6 +44,7 @@
         nixos.cloudflare-dyndns
         nixos.crowdsec
         nixos.duperemove
+        nixos.failure-alerts
         nixos.forgejo
         nixos.forgejo-runner
         nixos.harmonia
@@ -60,6 +61,8 @@
         # LAN clients that use the public domains arrive from the home address.
         trustedDomains = config.services.cloudflare-dyndns.domains;
       };
+
+      failureAlerts.units = [ "duperemove" ];
 
       hardware.facter = {
         enable = true;
