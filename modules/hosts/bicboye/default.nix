@@ -64,12 +64,10 @@
         detected.graphics.enable = false;
       };
 
-      # Custom btrfs scrub for /storage (root filesystem scrub from server profile)
-      services.btrfs.autoScrub = {
-        enable = true;
-        interval = "weekly";
-        fileSystems = [ "/storage" ];
-      };
+      # The media array, next to the root filesystem from the server profile. This
+      # must be the mount point: /storage itself is a directory on root, and two
+      # scrubs of one filesystem cancel each other.
+      services.btrfs.autoScrub.fileSystems = [ "/storage/media" ];
 
       # Postgres + many concurrent services with plenty of headroom (32GB RAM) -
       # prefer reclaiming cache over swapping active service memory.
