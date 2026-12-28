@@ -23,10 +23,10 @@
         {
           background = c.base00;
           foreground = c.base05;
-          # The accent marks the cursor; selection is a quiet grey.
+          # The accent marks the cursor and tints the selection.
           cursor-color = c.base0D;
           cursor-text = c.base00;
-          selection-background = c.base02;
+          selection-background = c.selection;
           selection-foreground = c.base05;
           palette = lib.imap0 (index: colour: "${toString index}=${colour}") variant.ansi;
         };
@@ -38,9 +38,16 @@
         # The default for anything Stylix renders statically (console, greeter-side
         # defaults); the running mode belongs to Noctalia.
         polarity = lib.mkDefault "light";
-        base16Scheme = removeAttrs (schemes.${config.stylix.polarity}
-          or (throw "graphite: set stylix.polarity to \"light\" or \"dark\"")
-        ) [ "ansi" ];
+        base16Scheme =
+          removeAttrs
+            (schemes.${config.stylix.polarity}
+              or (throw "graphite: set stylix.polarity to \"light\" or \"dark\"")
+            )
+            [
+              "ansi"
+              "faint"
+              "selection"
+            ];
 
         fonts = {
           # Plex's squared terminals and open apertures stay crisp at 11 pt.
