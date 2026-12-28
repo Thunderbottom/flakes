@@ -49,7 +49,8 @@
         serviceConfig = {
           User = user;
           Group = group;
-          Umask = "0002";
+          # Group-writable, so Radarr and Sonarr can hardlink instead of copying.
+          UMask = "0002";
           StateDirectory = user;
           WorkingDirectory = dataDir;
           ExecStart = ''
