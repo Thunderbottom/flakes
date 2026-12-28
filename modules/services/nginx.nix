@@ -23,7 +23,7 @@
           recommendedGzipSettings = true;
           recommendedTlsSettings = true;
 
-          # Disable default_server access and return HTTP 444.
+          # Refuse requests for unknown hosts.
           appendHttpConfig = ''
             # Strict Transport Security (HSTS): Yes
             add_header Strict-Transport-Security "max-age=31536000; includeSubdomains; preload";
@@ -38,11 +38,16 @@
             add_header X-Content-Type-Options nosniff;
 
             server {
-              listen 80 http2 default_server;
-              listen 443 ssl http2 default_server;
-
-              ssl_reject_handshake on;
+              listen 80 default_server;
               return 444;
+            }
+
+            # A client may reuse a connection to one of our domains for a name we do not
+            # serve; 421 tells it to open a new one. The config check requires it.
+            server {
+              listen 443 ssl http2 default_server;
+              ssl_reject_handshake on;
+              return 421;
             }
           ''
           + ''
